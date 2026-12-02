@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Signing you in</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body><p class="muted" style="padding:40px">Signing you in...</p>
+<script>
+  // GitHub OAuth lands here with the token in the URL hash: /auth-success.html#token=...
+  const t = new URLSearchParams(location.hash.slice(1)).get('token');
+  if (t) { localStorage.setItem('noir_token', t); location.replace('/events.html'); }
+  else location.replace('/login.html?error=github');
+</script></body></html>

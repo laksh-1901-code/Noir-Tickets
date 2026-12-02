@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>Admin - noir</title></head>
+<body>
+<header id="nav"></header>
+<main class="page">
+  <div class="page-head"><div><h1>Admin</h1><p>Manage events and watch reservations arrive.</p></div></div>
+  <div class="stats">
+    <div class="stat"><b id="sEvents">0</b>Upcoming events</div>
+    <div class="stat"><b id="sRes">0</b>Active reservations</div>
+    <div class="stat"><b id="sRev">Rs. 0</b>Revenue</div>
+  </div>
+  <div class="admin-tabs">
+    <button data-tab="events" class="on">Events</button>
+    <button data-tab="reservations">Reservations</button>
+    <button data-tab="create">New event</button>
+  </div>
+
+  <section id="tab-events"><div id="evList"></div></section>
+  <section id="tab-reservations" class="hidden"><div id="resList"></div></section>
+  <section id="tab-create" class="hidden">
+    <div class="form-grid">
+      <div class="full"><label for="fTitle">Title</label><input id="fTitle"></div>
+      <div><label for="fCat">Category</label><select id="fCat"><option>film</option><option>music</option><option>sports</option><option>stage</option><option>comedy</option><option>other</option></select></div>
+      <div><label for="fVenue">Venue</label><input id="fVenue"></div>
+      <div><label for="fDate">Starts at</label><input id="fDate" type="datetime-local"></div>
+      <div><label for="fPrice">Ticket price (Rs.)</label><input id="fPrice" type="number" min="0"></div>
+      <div><label for="fRows">Rows (A, B, C...)</label><input id="fRows" type="number" min="1" max="20" value="5"></div>
+      <div><label for="fPer">Seats per row</label><input id="fPer" type="number" min="1" max="20" value="10"></div>
+      <div class="full"><label for="fDesc">Description</label><input id="fDesc"></div>
+    </div>
+    <button class="primary" id="create" style="margin-top:22px">Publish event</button>
+  </section>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>Choose seats - noir</title></head>
+<body>
+<header id="nav"></header>
+<main class="page">
+  <div class="page-head"><div><h1 id="title">Loading</h1><p id="info"></p></div><a class="btn" href="/events.html">Back to events</a></div>
+  <div class="event-grid">
+    <section>
+      <div class="stage">STAGE / SCREEN</div>
+      <div class="hall" id="hall"></div>
+      <div class="legend"><span><i></i>Available</span><span><i class="on"></i>Yours</span><span><i class="taken"></i>Sold</span></div>
+    </section>
+    <aside class="side">
+      <div class="box">
+        <h3>Your seats</h3>
+        <div id="sel" class="muted">Nothing selected yet</div>
+        <div class="sum"><span class="muted">Price each</span><span id="each"></span></div>
+        <div class="sum total"><span>Total</span><span id="total">Rs. 0</span></div>
+        <button class="primary" id="book" style="width:100%;margin-top:16px" disabled>Reserve seats</button>
+      </div>
+      <div class="box">
+        <h3>Live chat</h3>
+        <div class="chat-log" id="log"></div>
+        <div class="chat-send"><input id="msg" placeholder="Say something" aria-label="Chat message"><button id="send">Send</button></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/common.js"></script>
+<script src="js/event.js"></script>
+</body></html>

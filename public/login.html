@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>Sign in - noir</title></head>
+<body>
+<div class="login">
+  <section class="login-art">
+    <h1 class="wordmark">noir</h1>
+    <p>Live nights, booked in seconds. Pick your exact seat.</p>
+  </section>
+  <section class="login-form">
+    <h2 id="heading">Welcome back</h2>
+    <span class="muted" id="sub">Sign in to see what's on.</span>
+    <div class="tabs">
+      <button id="tabIn" class="on" type="button">Sign in</button>
+      <button id="tabUp" type="button">Create account</button>
+    </div>
+    <div id="nameWrap" class="hidden"><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+    <div class="msg" id="msg" role="alert"></div>
+    <button class="primary" id="go">Sign in</button>
+    <div class="divider">or</div>
+    <a class="btn gh" href="/api/auth/github">Continue with GitHub</a>
+    <div class="demo">Demo customer: customer@noir.test / Guest@123<br>Demo admin: admin@noir.test / Admin@123</div>
+  </section>
+</div>
+<script src="js/common.js"></script>
+<script>
+  if (Noir.getToken()) location.replace('/events.html'); // already signed in
+  let mode = 'in';
+  const $ = (id) => document.getElementById(id);
+  if (new URLSearchParams(location.search).get('error')) $('msg').textContent = 'GitHub sign-in failed. Try again.';
+
+  function setMode(m) {
+    mode = m;
+    $('tabIn').classList.toggle('on', m === 'in'); $('tabUp').classList.toggle('on', m === 'up');
+    $('nameWrap').classList.toggle('hidden', m === 'in');
+    $('heading').textContent = m === 'in' ? 'Welcome back' : 'Join noir';
+    $('sub').textContent = m === 'in' ? "Sign in to see what's on." : 'Create an account to book seats.';
+    $('go').textContent = m === 'in' ? 'Sign in' : 'Create account';
+    $('msg').textContent = '';
+  }
+  $('tabIn').onclick = () => setMode('in');
+  $('tabUp').onclick = () => setMode('up');
+
+  async function submit() {
+    $('msg').textContent = '';
+    try {
+      const body = { email: $('email').value, password: $('password').value };
+      if (mode === 'up') body.name = $('name').value;
+      const data = await Noir.api('/auth/' + (mode === 'in' ? 'signin' : 'signup'), 'POST', body);
+      Noir.setToken(data.token);
+      location.href = '/events.html';           // after login -> events page
+    } catch (e) { $('msg').textContent = e.message; }
+  }
+  $('go').onclick = submit;
+  document.addEventListener('keydown', (e) => e.key === 'Enter' && submit());
+</script>
+</body></html>
